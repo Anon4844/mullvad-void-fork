@@ -1,0 +1,24 @@
+# Template file for 'mullvadvpn-app'
+pkgname=mullvadvpn-app
+version=2026.5
+revision=1
+archs="x86_64"
+create_wrksrc=yes
+hostmakedepends="rpmextract"
+short_desc="Mullvad VPN client app"
+maintainer="Arjan Mossel <arjanmossel@gmail.com>"
+license="GPL-3.0"
+homepage="https://mullvad.net/en"
+changelog="https://github.com/mullvad/mullvadvpn-app/releases"
+distfiles="https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_x86_64.rpm"
+checksum=6cd0de1c42527b67870e2991f9c0a0399ed6a565f866476536a4d240b289af74
+conf_files="/etc/sv/mullvad/conf"
+
+do_install() {
+	# Copy files
+	vcopy "opt" /
+	# Omit usr/lib/systemd
+	vcopy "usr/bin" /usr/
+	vcopy "usr/share" /usr/
+	vsv mullvad
+}
